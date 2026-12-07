@@ -1,0 +1,19 @@
+{
+  "name": "fresnal-autoclave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FRESNAL AUTOCLAVE - LOGIC & HARD: A 2D top-down pixel-art puzzle-adventure game built with Phaser 3 and Vite.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:puzzles": "node tests/verifyPuzzles.mjs"
+  },
+  "dependencies": {
+    "phaser": "^3.87.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
