@@ -25,6 +25,7 @@ export class HowToPlayScene extends Phaser.Scene {
       'MOVEMENT & INTERACTION:',
       '  • Move Engineer:  W, A, S, D  or  Arrow Keys',
       '  • Interact:       Press E when near a Terminal, Switch, Keycard, Pipe Box, or Door',
+      '  • Clue Log / Pause: Press L to review discovered clues  |  Press P to pause',
       '  • Puzzle Panels:  Use Mouse Clicks (and Keyboard 0-9 / Enter / Esc) inside modals',
       '',
       'CORE LOGIC PRINCIPLES:',
