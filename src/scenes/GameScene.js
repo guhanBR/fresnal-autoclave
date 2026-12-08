@@ -318,6 +318,19 @@ export class GameScene extends Phaser.Scene {
     if (this.energy <= 20) {
       this.energyText.setColor('#ef4444');
     }
+    if (this.energy === 0 && !this.levelCompleted) {
+      this.levelCompleted = true;
+      this.modal.close();
+      soundEngine.playError();
+      this.showToast('ENERGY DEPLETED! REBOOTING CHAMBER...', '#ef4444');
+      this.time.delayedCall(1200, () => {
+        this.scene.restart({
+          levelId: this.levelId,
+          totalScoreCarry: this.totalScoreCarry,
+          totalTimeCarry: this.totalTimeCarry
+        });
+      });
+    }
   }
 
   showNextHint() {
