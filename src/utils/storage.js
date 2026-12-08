@@ -66,3 +66,8 @@ export function updateSoundSettings(partial) {
   saveProgress(updated);
   return updated;
 }
+
+export function getTotalBestScore() {
+  const state = loadProgress();
+  return Object.values(state.bestScores || {}).reduce((sum, val) => sum + (val || 0), 0);
+}
