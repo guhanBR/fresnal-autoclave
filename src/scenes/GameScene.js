@@ -30,6 +30,7 @@ export class GameScene extends Phaser.Scene {
     this.elapsedSeconds = 0;
     this.hintIndex = 0;
     this.hintsUsed = 0;
+    this.discoveredClues = [];
     this.inventory = new Set();
     this.flags = {
       pipesSolved: false,
@@ -67,6 +68,7 @@ export class GameScene extends Phaser.Scene {
     this.wasd = this.input.keyboard.addKeys('W,A,S,D');
     this.keyE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
     this.keyP = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.P);
+    this.keyL = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.L);
 
     // Build HUD & Bottom Bar
     this.buildHUD();
@@ -339,9 +341,28 @@ export class GameScene extends Phaser.Scene {
     this.scene.launch('PauseScene', { levelId: this.levelId });
   }
 
+  openClueLog() {
+    if (this.modal.isOpen || this.levelCompleted) return;
+    soundEngine.playClue();
+    if (this.discoveredClues.length === 0) {
+      this.modal.showClueModal('CHAMBER CLUE LOG [L]', [
+        'No terminal logs recorded yet.',
+        'Explore the chamber and press [E] at Clue Terminals.'
+      ]);
+      return;
+    }
+    const summary = this.discoveredClues.flatMap((c) => [`[${c.title}]`, ...c.text.slice(0, 3), '']);
+    this.modal.showClueModal('CHAMBER CLUE LOG [L]', summary.slice(0, 14));
+  }
+
   update(time, delta) {
     if (Phaser.Input.Keyboard.JustDown(this.keyP)) {
       this.openPause();
+      return;
+    }
+
+    if (Phaser.Input.Keyboard.JustDown(this.keyL) && !this.modal.isOpen) {
+      this.openClueLog();
       return;
     }
 
@@ -433,6 +454,9 @@ export class GameScene extends Phaser.Scene {
 
     if (d.type === 'terminal') {
       soundEngine.playClue();
+      if (!this.discoveredClues.some((c) => c.title === d.title)) {
+        this.discoveredClues.push({ title: d.title, text: d.text });
+      }
       this.modal.showClueModal(d.title, d.text);
       return;
     }
