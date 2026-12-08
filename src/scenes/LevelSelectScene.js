@@ -46,7 +46,13 @@ export class LevelSelectScene extends Phaser.Scene {
         color: unlocked ? '#f8fafc' : '#64748b'
       });
 
-      this.add.text(cx - 170, cy - 32, `DIFFICULTY: ${lvl.difficulty}`, {
+      this.add.text(cx - 170, cy - 40, lvl.subtitle, {
+        fontFamily: 'Courier New, monospace',
+        fontSize: '10px',
+        color: unlocked ? '#94a3b8' : '#475569'
+      });
+
+      this.add.text(cx - 170, cy - 22, `DIFFICULTY: ${lvl.difficulty}`, {
         fontFamily: 'Courier New, monospace',
         fontSize: '13px',
         fontStyle: 'bold',
