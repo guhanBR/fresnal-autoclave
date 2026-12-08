@@ -114,6 +114,15 @@ export class PuzzleModal {
       this.close();
     });
     root.add(okBtn);
+
+    const footerHint = this.scene.add
+      .text(cx, cy + 172, 'Press ESC or click [X] to return to chamber', {
+        fontFamily: 'Courier New, monospace',
+        fontSize: '11px',
+        color: '#64748b'
+      })
+      .setOrigin(0.5);
+    root.add(footerHint);
   }
 
   showPipeModal(puzzle, onSolve) {
