@@ -63,14 +63,19 @@ export class VictoryScene extends Phaser.Scene {
     const rating =
       displayScore >= 3600 ? 'S — GRAND ARCHITECT' : displayScore >= 2600 ? 'A — MASTER ENGINEER' : displayScore >= 1800 ? 'B — SENIOR TECHNICIAN' : 'C — SURVIVOR';
 
-    this.add.rectangle(480, 355, 580, 180, 0x0f172a, 0.95).setStrokeStyle(2, 0x38bdf8);
+    this.add.rectangle(480, 355, 620, 200, 0x0f172a, 0.95).setStrokeStyle(2, 0x38bdf8);
+
+    const bestBreakdown = [1, 2, 3, 4]
+      .map((id) => `C0${id}: ${progress.bestScores[id] || 0}`)
+      .join('  |  ');
 
     const lines = [
       'ALL FOUR CHAMBERS REACTIVATED — LABORATORY ESCAPED',
       '',
       `TOTAL SCORE:         ${displayScore} PTS`,
       `COMPLETION TIME:     ${formatTime(this.totalTime)}`,
-      `PERFORMANCE RATING:  ${rating}`
+      `PERFORMANCE RATING:  ${rating}`,
+      `CHAMBER BESTS:       ${bestBreakdown}`
     ];
 
     this.add
