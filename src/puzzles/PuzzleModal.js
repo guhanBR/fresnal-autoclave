@@ -287,7 +287,7 @@ export class PuzzleModal {
     root.add(displayText);
 
     const statusText = this.scene.add
-      .text(cx, cy - 36, `ATTEMPTS REMAINING: ${attemptsLeft}`, {
+      .text(cx, cy - 36, `ATTEMPTS REMAINING: ${attemptsLeft}  |  [ESC] CANCEL`, {
         fontFamily: 'Courier New, monospace',
         fontSize: '13px',
         color: '#fbbf24'
