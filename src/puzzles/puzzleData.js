@@ -4,6 +4,8 @@
  */
 
 // Pipe connection directions: [Top, Right, Bottom, Left]
+export const PIPE_DIRS = ['TOP', 'RIGHT', 'BOTTOM', 'LEFT'];
+
 const BASE_PIPES = {
   straight: [1, 0, 1, 0],
   corner: [1, 1, 0, 0],
