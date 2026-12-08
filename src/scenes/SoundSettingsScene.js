@@ -44,13 +44,26 @@ export class SoundSettingsScene extends Phaser.Scene {
     const musicBtn = createIndustrialButton(
       this,
       480,
-      260,
+      250,
       `AMBIENT MUSIC: ${soundEngine.musicEnabled ? 'ON' : 'OFF'}`,
       () => {
         soundEngine.setMusicEnabled(!soundEngine.musicEnabled);
         musicBtn.txt.setText(`AMBIENT MUSIC: ${soundEngine.musicEnabled ? 'ON' : 'OFF'}`);
       },
       { width: 340 }
+    );
+
+    const sfxVolBtn = createIndustrialButton(
+      this,
+      480,
+      308,
+      `SFX VOLUME: ${Math.round(soundEngine.sfxVolume * 100)}%`,
+      () => {
+        const next = soundEngine.sfxVolume >= 0.95 ? 0.25 : Math.min(1, soundEngine.sfxVolume + 0.25);
+        soundEngine.setSfxVolume(next);
+        sfxVolBtn.txt.setText(`SFX VOLUME: ${Math.round(soundEngine.sfxVolume * 100)}%`);
+      },
+      { width: 340, height: 38, fontSize: '15px' }
     );
 
     let confirmReset = false;
