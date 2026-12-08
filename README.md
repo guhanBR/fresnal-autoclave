@@ -12,6 +12,9 @@ You enter an abandoned industrial laboratory housing the **Fresnal Autoclave**, 
 - **Clue Log**: `L`
 - **Puzzle Panels**: Mouse click (and `0–9`, `Backspace`, `Enter`, `Esc` for code/cipher panels)
 
+## Mechanics
+- **Energy Management**: Wrong switch sequences, failed codes, and chamber blowouts drain Energy. Reaching `0` Energy reboots the current chamber.
+
 ## Running Locally
 ```bash
 npm install
