@@ -7,6 +7,13 @@ export class BootScene extends Phaser.Scene {
   }
 
   create() {
+    this.add
+      .text(480, 320, 'INITIALIZING FRESNAL AUTOCLAVE...', {
+        fontFamily: 'Courier New, monospace',
+        fontSize: '16px',
+        color: '#38bdf8'
+      })
+      .setOrigin(0.5);
     generateAllTextures(this);
     this.scene.start('MainMenuScene');
   }
