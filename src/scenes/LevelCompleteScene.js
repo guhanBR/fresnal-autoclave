@@ -28,7 +28,7 @@ export class LevelCompleteScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.add
-      .text(480, 148, `${lvl.name} — CLEARED`, {
+      .text(480, 148, `${lvl.name} (${lvl.difficulty}) — CLEARED`, {
         fontFamily: 'Courier New, monospace',
         fontSize: '18px',
         color: '#94a3b8'
