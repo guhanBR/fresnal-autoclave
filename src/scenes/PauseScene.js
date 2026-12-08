@@ -52,5 +52,12 @@ export class PauseScene extends Phaser.Scene {
       this.scene.stop('GameScene');
       this.scene.start('MainMenuScene');
     }, { width: 280, borderColor: 0xef4444 });
+
+    this.input.keyboard.on('keydown', (e) => {
+      if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+        this.scene.stop();
+        this.scene.resume('GameScene');
+      }
+    });
   }
 }
