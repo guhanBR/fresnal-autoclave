@@ -28,10 +28,12 @@ export function createIndustrialButton(scene, x, y, label, onClick, opts = {}) {
   rect.on('pointerover', () => {
     rect.setFillStyle(hoverBg);
     rect.setStrokeStyle(2, 0x38bdf8);
+    container.setScale(1.02);
   });
   rect.on('pointerout', () => {
     rect.setFillStyle(bg);
     rect.setStrokeStyle(2, border);
+    container.setScale(1);
   });
   rect.on('pointerdown', () => {
     soundEngine.playClick();
