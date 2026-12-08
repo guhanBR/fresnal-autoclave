@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { drawTechGrid, createIndustrialButton } from '../utils/ui.js';
-import { loadProgress } from '../utils/storage.js';
+import { loadProgress, getTotalBestScore } from '../utils/storage.js';
 import { soundEngine } from '../utils/audio.js';
 
 export class MainMenuScene extends Phaser.Scene {
@@ -90,8 +90,9 @@ export class MainMenuScene extends Phaser.Scene {
     }, { width: 340 });
 
     const completedCount = progress.completedLevels.length;
+    const totalBest = getTotalBestScore();
     this.add
-      .text(480, 595, `PROGRESS: ${completedCount}/4 CHAMBERS REACTIVATED   |   [WASD/ARROWS] MOVE   [E] INTERACT`, {
+      .text(480, 595, `PROGRESS: ${completedCount}/4 CHAMBERS   |   BEST TOTAL: ${totalBest} PTS   |   [WASD] MOVE   [E] INTERACT`, {
         fontFamily: 'Courier New, monospace',
         fontSize: '12px',
         color: '#64748b'
