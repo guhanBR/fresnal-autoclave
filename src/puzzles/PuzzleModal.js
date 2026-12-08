@@ -255,6 +255,12 @@ export class PuzzleModal {
               .text(tx, ty - 22, 'OUT', { fontFamily: 'Courier New', fontSize: '11px', color: '#fb923c', fontStyle: 'bold' })
               .setOrigin(0.5)
           );
+        } else if (cell.required) {
+          root.add(
+            this.scene.add
+              .text(tx, ty - 22, 'SENSOR', { fontFamily: 'Courier New', fontSize: '10px', color: '#fbbf24', fontStyle: 'bold' })
+              .setOrigin(0.5)
+          );
         }
       }
     }
