@@ -27,6 +27,7 @@ body {
 canvas {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
-  box-shadow: 0 0 40px rgba(0, 212, 255, 0.14), 0 0 80px rgba(0, 0, 0, 0.9);
+  border-radius: 4px;
+  box-shadow: 0 0 42px rgba(0, 212, 255, 0.18), 0 0 80px rgba(0, 0, 0, 0.92);
   border: 2px solid #1e293b;
 }
