@@ -117,6 +117,7 @@ export function generateAllTextures(scene) {
     px(ctx, 9, 8, 14, 8, '#0ea5e9');
     px(ctx, 10, 10, 10, 2, '#e0f2fe');
     px(ctx, 10, 13, 7, 2, '#bae6fd');
+    px(ctx, 23, 6, 2, 2, '#4ade80'); // Power LED
     // Keyboard
     px(ctx, 7, 20, 18, 6, '#334155');
     px(ctx, 9, 22, 14, 2, '#64748b');
