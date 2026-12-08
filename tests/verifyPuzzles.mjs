@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { LEVELS, evaluatePipeFlow } from '../src/puzzles/puzzleData.js';
+import { LEVELS, PIPE_DIRS, evaluatePipeFlow, rotateConnections } from '../src/puzzles/puzzleData.js';
 
 function cloneGrid(grid) {
   return grid.map((row) => row.map((cell) => ({ ...cell })));
@@ -101,6 +101,15 @@ function solvePressure(puzzle) {
   assert.equal(LEVELS[4].puzzles.l4_cipher.correctPin, '26');
   assert.deepEqual(LEVELS[4].switchGroups.l4_switches.order, ['S3', 'S1', 'S4', 'S2']);
   console.log('✓ Level 4 Cipher & Switches verified');
+}
+
+// 7. Pipe rotation helper edge cases
+{
+  assert.equal(PIPE_DIRS.length, 4);
+  assert.deepEqual(rotateConnections([1, 0, 0, 0], 1), [0, 1, 0, 0]);
+  assert.deepEqual(rotateConnections([1, 0, 0, 0], 4), [1, 0, 0, 0]);
+  assert.deepEqual(rotateConnections([1, 1, 0, 0], -1), [1, 0, 0, 1]);
+  console.log('✓ Pipe rotation helper verified');
 }
 
 console.log('\nALL PUZZLES VERIFIED SUCCESSFULLY!');
