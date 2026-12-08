@@ -60,6 +60,13 @@ class SoundEngine {
     updateSoundSettings({ musicVolume: this.musicVolume });
   }
 
+  toggleMuteAll() {
+    const mute = this.soundEnabled || this.musicEnabled;
+    this.setSoundEnabled(!mute);
+    this.setMusicEnabled(!mute);
+    return !mute;
+  }
+
   playTone(freq, duration = 0.12, type = 'square', volumeMult = 0.25, slideTo = null) {
     if (!this.soundEnabled) return;
     const ctx = this.ensureContext();
